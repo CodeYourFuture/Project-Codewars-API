@@ -6,8 +6,6 @@ class CodeWarsBadge extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this.userName = "CodeYourFuture";
-    this.userData = [];
   }
 
   connectedCallback() {
@@ -23,7 +21,7 @@ class CodeWarsBadge extends HTMLElement {
   // fetch the data from the Codewars API
   async fetchActivity() {
     const response = await fetch(
-      `https://www.codewars.com/api/v1/users/${this.userName}`
+      `https://www.codewars.com/api/v1/users/${this.userName}`,
     );
     const data = await response.json();
     this.userData = data; // set the userData property with the fetched data
