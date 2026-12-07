@@ -41,3 +41,4 @@ class CodeWarsRecent extends HTMLElement {
     }
   }
 }
+customElements.define("codewars-recent", CodeWarsRecent);
