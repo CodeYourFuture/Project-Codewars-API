@@ -24,7 +24,7 @@ class CodeWarsBadge extends HTMLElement {
   // fetch the data from the Codewars API
   async fetchActivity() {
     const response = await fetch(
-      `https://www.codewars.com/api/v1/users/${encodedeURIComponent(this.userName)}`,
+      `https://www.codewars.com/api/v1/users/${encodeURIComponent(this.userName)}`,
     );
     if (!response.ok) {
       throw new Error(`CodeWars request failed: &{response.status}`);
