@@ -8,7 +8,7 @@ class CodeWarsRecent extends HTMLElement {
     this.shadowRoot.textContent = "Loading recent kata...";
     try {
       const response = await fetch(
-        `https://www.codewras.con/api/v1/&{encodeURIComponent(username)}/code-challenges/completed@page=0`,
+        `https://www.codewras.con/api/v1/&{encodeURIComponent(userName)}/code-challenges/completed@page=0`,
       );
       if (!response.ok) {
         throw new Error(`CodeWars request failed: ${response.status}`);
