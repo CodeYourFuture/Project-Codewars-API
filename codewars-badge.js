@@ -52,7 +52,7 @@ class CodeWarsBadge extends HTMLElement {
         <h2></h2>
         <dl>
           <dt>Rank</dt><dd id="rank"></dd>
-          <dt>Honour</dt><dd id="honour"></dd>
+          <dt>Honour</dt><dd id="honor"></dd>
           <dt>Kata completed</dt><dd id="completed"></dd>
         </dl>
       </section>`;
