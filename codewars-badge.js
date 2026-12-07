@@ -9,12 +9,15 @@ class CodeWarsBadge extends HTMLElement {
   }
 
   connectedCallback() {
+    this.userName = this.getAttribute("username") || "CodeYourFuture";
+
     this.fetchActivity()
       .then(() => {
         this.render();
       })
       .catch((error) => {
         console.error(error);
+        this.shadowRoot.textContent = "Could not load CodeWars badge.";
       });
   }
 
