@@ -24,10 +24,12 @@ class CodeWarsBadge extends HTMLElement {
   // fetch the data from the Codewars API
   async fetchActivity() {
     const response = await fetch(
-      `https://www.codewars.com/api/v1/users/${this.userName}`,
+      `https://www.codewars.com/api/v1/users/${encodedeURIComponent(this.userName)}`,
     );
-    const data = await response.json();
-    this.userData = data; // set the userData property with the fetched data
+    if(!response.ok){
+      throw new Error(`CodeWars request failed: &{response.status}`);
+    }
+    this.userData = await response.json();
   }
 
   render() {
