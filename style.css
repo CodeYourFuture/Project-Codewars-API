@@ -40,3 +40,7 @@ codewars-badge,
 codewars-recent {
   width: min(100%, 22.5rem);
 }
+
+codewars-recent{
+    border-top: 3px solid #b13616;
+}
