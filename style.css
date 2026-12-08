@@ -29,3 +29,9 @@ main {
   width: 6rem;
   height: auto;
 }
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  text-align: center;
+}
