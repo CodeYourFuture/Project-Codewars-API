@@ -6,7 +6,7 @@ class CodeWarsBadge extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this.userName = "CodeYourFuture";
+    this.userName = "salahalsabhi";
     this.userData = [];
   }
 
@@ -44,7 +44,10 @@ class CodeWarsBadge extends HTMLElement {
       </style>
         <data value="${this.userData.ranks.overall.score}">
         ${this.userData.ranks.overall.name}
-        </data>`;
+        </data>
+        <p>Honor: ${this.userData.honor}</p>
+        <p>Completed Challenges: ${this.userData.codeChallenges.totalCompleted}</p>
+      `;
   }
 }
 
