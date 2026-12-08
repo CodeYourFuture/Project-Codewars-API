@@ -6,45 +6,64 @@ class CodeWarsBadge extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this.userName = "CodeYourFuture";
-    this.userData = [];
   }
 
   connectedCallback() {
+    this.userName = this.getAttribute("username") || "CodeYourFuture";
+
     this.fetchActivity()
       .then(() => {
         this.render();
       })
       .catch((error) => {
         console.error(error);
+        this.shadowRoot.textContent = "Could not load CodeWars badge.";
       });
   }
 
   // fetch the data from the Codewars API
   async fetchActivity() {
     const response = await fetch(
-      `https://www.codewars.com/api/v1/users/${this.userName}`
+      `https://www.codewars.com/api/v1/users/${encodeURIComponent(this.userName)}`,
     );
-    const data = await response.json();
-    this.userData = data; // set the userData property with the fetched data
+    if (!response.ok) {
+      throw new Error(`CodeWars request failed: &{response.status}`);
+    }
+    this.userData = await response.json();
   }
 
   render() {
+    const { username, honor, ranks, codeChallenges } = this.userData;
+    const rank = ranks.overall;
+
     this.shadowRoot.innerHTML = `
-    <style>
-        :host {
-           --rank: ${this.userData.ranks.overall.color};
-           font: 600 100%/1 system-ui, sans-serif;
+      <style>
+        :host { display: block; font: 1re/1.5 system-ui, sans-serif; }
+        section{ 
+          max-width: 20rem; padding: 1rem;
+          background: #222; color: #fff;
+          border-left: 0.5rem solid ${rank.color};
         }
-        data { 
-            color: var(--rank);
-            border: 3px solid; 
-            padding: .25em .5em;
-        }      
+        h2{ margin: 0; font-size: 1.25rem;}
+        dl{ display: grid; grid-template-column: 1fr auto; margin-bottom: 0;}
+        dd{ margin: 0; font-weight: 700;}
       </style>
-        <data value="${this.userData.ranks.overall.score}">
-        ${this.userData.ranks.overall.name}
-        </data>`;
+      <section>
+        <h2></h2>
+        <dl>
+          <dt>Rank</dt><dd id="rank"></dd>
+          <dt>Honour</dt><dd id="honor"></dd>
+          <dt>Kata completed</dt><dd id="completed"></dd>
+        </dl>
+      </section>`;
+
+    const fill = (selector, value) => {
+      this.shadowRoot.querySelector(selector).textContent = value;
+    };
+    fill("h2", username);
+    fill("#rank", rank.name);
+    fill("#honor", honor);
+    fill("#completed", codeChallenges.totalCompleted);
   }
 }
 

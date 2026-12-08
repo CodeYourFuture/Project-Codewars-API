@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-gb">
   <head>
     <meta charset="utf-8" />
@@ -9,9 +9,23 @@
       content="Extending HTML to create a new component"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <codewars-badge></codewars-badge>
+    <main>
+      <img
+        class="logo"
+        src="./images/code-war-logo.png"
+        alt="Codewars logo"
+        width="256"
+        height="256"
+      />
+      <h1>My Codewars progress</h1>
+      <codewars-badge username="moses77-boop"></codewars-badge>
+      <codewars-recent username="moses77-boop"></codewars-recent>
+    </main>
+
     <script async defer type="module" src="./codewars-badge.js"></script>
+    <script async defer type="module" src="./codewars-recent.js"></script>
   </body>
 </html>
