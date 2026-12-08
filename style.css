@@ -35,3 +35,8 @@ h1 {
   font-size: 1.75rem;
   text-align: center;
 }
+
+codewars-badge,
+codewars-recent {
+  width: min(100%, 22.5rem);
+}
