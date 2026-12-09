@@ -23,7 +23,7 @@ class CodeWarsBadge extends HTMLElement {
   // fetch the data from the Codewars API
   async fetchActivity() {
     const response = await fetch(
-      `https://www.codewars.com/api/v1/users/${this.userName}`
+      `https://www.codewars.com/api/v1/users/${this.userName}`,
     );
     const data = await response.json();
     this.userData = data; // set the userData property with the fetched data
@@ -37,7 +37,7 @@ class CodeWarsBadge extends HTMLElement {
            font: 600 100%/1 system-ui, sans-serif;
         }
         data { 
-            color: var(--rank);
+            color: #222;
             border: 3px solid; 
             padding: .25em .5em;
         }      
@@ -52,3 +52,36 @@ class CodeWarsBadge extends HTMLElement {
 }
 
 customElements.define("codewars-badge", CodeWarsBadge);
+
+class CodeWarsStats extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this.userName = "salahalsabhi";
+    this.userData = [];
+  }
+  connectedCallback() {
+    this.fetchActivity()
+      .then(() => {
+        this.render();
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }
+  async fetchActivity() {
+    const response = await fetch(
+      `https://www.codewars.com/api/v1/users/${this.userName}`,
+    );
+    const data = await response.json();
+    this.userData = data;
+  }
+
+  render() {
+    this.shadowRoot.innerHTML = `
+    <p>Clan: ${this.userData.clan}</p>
+    <p>Leaderboard Position: ${this.userData.leaderboardPosition}</p>
+  `;
+  }
+}
+customElements.define("codewars-stats", CodeWarsStats);
